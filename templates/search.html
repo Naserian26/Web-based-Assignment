@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Search by Registration Number</h2>
+<form method="post">
+  <div class="form-group">
+    <input class="form-control" name="reg_no" placeholder="Enter registration number" required>
+  </div>
+  <button class="btn btn-primary">Search</button>
+</form>
+
+{% if results %}
+  <hr>
+  <h3>Results</h3>
+  <table class="table">
+    <thead><tr><th>Reg No</th><th>Mobile</th><th>Email</th><th>Address</th><th>Created by</th></tr></thead>
+    <tbody>
+      {% for r in results %}
+      <tr>
+        <td>{{ r.reg_no }}</td>
+        <td>{{ r.mobile }}</td>
+        <td>{{ r.email }}</td>
+        <td>{{ r.address }}</td>
+        <td>{{ r.created_by }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}
